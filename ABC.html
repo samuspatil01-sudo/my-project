@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kingsukh Guest House</title>
+  <style>
+    :root{--accent:#0f766e;--muted:#6b7280;--bg:#f8fafc;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.5;margin:0;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg, rgba(15,118,110,0.95), rgba(6,95,70,0.95));color:white;padding:1rem}
+    .container{max-width:1100px;margin:0 auto;padding:1rem}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .logo{width:52px;height:52px;border-radius:8px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav ul{display:flex;gap:1rem;list-style:none;padding:0;margin:0}
+    nav a{color:rgba(255,255,255,.95);text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:1rem;align-items:center;padding:2rem 0}
+    .hero h1{font-size:2rem;margin:0 0 .5rem}
+    .lead{color:var(--muted);margin-bottom:1rem}
+    .book-card{background:var(--card);border-radius:12px;padding:1rem;box-shadow:0 6px 20px rgba(2,6,23,.08)}
+    .book-card h3{margin:0 0 .5rem}
+    .input-row{display:flex;gap:.5rem;margin-bottom:.5rem}
+    input[type=date],select,input[type=tel],input[type=email]{flex:1;padding:.6rem;border:1px solid #e6edf3;border-radius:8px}
+    button.primary{background:var(--accent);color:white;border:none;padding:.7rem 1rem;border-radius:8px;font-weight:700;cursor:pointer}
+    main{padding:1rem 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .card{background:var(--card);padding:1rem;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,.06)}
+    h2.section{margin:0 0 1rem}
+    .quick-links ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem}
+    .service-list{display:flex;flex-direction:column;gap:.5rem}
+    .service-item{display:flex;gap:.75rem;align-items:flex-start}
+    .service-item b{display:block}
+    footer{padding:1rem 0;color:var(--muted)}
+    .flex{display:flex;gap:1rem;align-items:center}
+    .map{height:180px;border-radius:8px;background:linear-gradient(180deg,#e6f6f3,#ffffff);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+    .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .room{padding:.75rem;border-radius:8px;border:1px solid #eef3f6}
+    .badge{background:#ecfccb;color:#365314;padding:.25rem .5rem;border-radius:999px;font-size:.75rem}
+    .muted{color:var(--muted)}
+    .toast{position:fixed;right:1rem;bottom:1rem;background:#0f172a;color:white;padding:.75rem 1rem;border-radius:8px;display:none}
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid,.rooms{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo">KG</div>
+        <div>
+          <div style="font-weight:800">Kingsukh Guest House</div>
+          <div class="muted" style="font-size:.85rem">Hacie orahes Water Tank — Manpur Samant, West Bengol 72358</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#rooms">Room Types</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div>
+        <h1>Comfort, luxury, and a little adventure — welcome to Kingsukh Guest House</h1>
+        <p class="lead">Cover a vurt of comtiet luxury, and adventure on you explore — book a memorable stay with warm hospitality, clean rooms and helpful local guides.</p>
+        <div style="display:flex;gap:.75rem;align-items:center">
+          <button class="primary" id="openBook">BOOK NOW</button>
+          <a href="#contact" style="text-decoration:none;color:var(--accent);font-weight:700">Contact Us</a>
+        </div>
+      </div>
+
+      <aside class="book-card">
+        <h3>Quick Booking</h3>
+        <div class="input-row">
+          <select id="roomType">
+            <option value="Deluxe">Deluxe Room</option>
+            <option value="Lauxary">Lauxary Room</option>
+            <option value="Normal">Normal Room</option>
+          </select>
+          <input type="date" id="checkin" />
+        </div>
+        <div class="input-row">
+          <input type="tel" id="phone" placeholder="Phone (e.g. 90057000100)" />
+          <input type="email" id="email" placeholder="Email (e.g. ghosh0000@gmalizom)" />
+        </div>
+        <div style="display:flex;gap:.5rem">
+          <button class="primary" id="bookSubmit">Confirm</button>
+          <button onclick="copyInfo()" style="padding:.6rem;border-radius:8px;border:1px solid #e6edf3;background:white;cursor:pointer">Copy Contact</button>
+        </div>
+        <p class="muted" style="font-size:.85rem;margin-top:.5rem">We will contact you to confirm availability. Phone: <strong>90057000100</strong></p>
+      </aside>
+    </section>
+
+    <main>
+      <section class="grid">
+        <div class="card">
+          <h2 class="section">Quick Links</h2>
+          <div class="quick-links">
+            <ul>
+              <li><a href="#">Ennese Denitrato</a></li>
+              <li><a href="#">Special Cars & Packages</a></li>
+              <li><a href="#rooms">Room Types & Amenties</a></li>
+              <li><a href="#testimonials">Customer Reuters</a></li>
+              <li><a href="#settings">suttings</a></li>
+              <li><a href="#tips">Travel Tips & Guid</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" id="services">
+          <h2 class="section">Our Services</h2>
+          <div class="service-list">
+            <div class="service-item"><div class="badge">01</div><div><b>Concierge Assuttrice</b><div class="muted">Local help for bookings and planning</div></div></div>
+            <div class="service-item"><div class="badge">02</div><div><b>Fissile Books Opoons</b><div class="muted">Ticketing & activity reservations</div></div></div>
+            <div class="service-item"><div class="badge">03</div><div><b>Airport Transfers</b><div class="muted">Pick-up / drop-off on request</div></div></div>
+            <div class="service-item"><div class="badge">04</div><div><b>Welness & Recredton</b><div class="muted">Relaxing treatments and local excursions</div></div></div>
+            <div class="service-item"><div class="badge">05</div><div><b>Free wifi & Games</b><div class="muted">Complimentary Wi-Fi, board games & small in-house games</div></div></div>
+          </div>
+        </div>
+
+        <div class="card" id="contact">
+          <h2 class="section">Contact & Location</h2>
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <div style="flex:1">
+              <p><strong>Address</strong><br>Hacie orahes Water Tank, Manpur Samant, West Bengol 72358</p>
+              <p><strong>Email</strong><br>ghosh0000@gmalizom</p>
+              <p><strong>Phone</strong><br>90057000100</p>
+              <p class="muted">Alternate/taglines user provided:<br>চাপাবেয়া ঢাক — Kashtagora — anduy — سية الدينية</p>
+            </div>
+            <div style="width:220px">
+              <div class="map">Map placeholder<br><small class="muted">Water Tank, Manu Barham West Bengal — 722156</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:1rem">
+        <h2 class="section">Room Types & Availability</h2>
+        <div class="rooms" id="rooms">
+          <div class="room">
+            <h3>Deluxe Room <span class="muted">(Luxury)</span></h3>
+            <p class="muted">Spacious room with AC, private bath and complimentary breakfast.</p>
+            <div style="margin-top:.5rem"><span class="badge">Available</span></div>
+          </div>
+
+          <div class="room">
+            <h3>Lauxary Room <span class="muted">(Premium)</span></h3>
+            <p class="muted">Upscale amenities and cozy interiors. Limited rooms.</p>
+            <div style="margin-top:.5rem"><span class="badge">Few left</span></div>
+          </div>
+
+          <div class="room">
+            <h3>Normal Room <span class="muted">(Budget)</span></h3>
+            <p class="muted">Clean and comfortable for short stays.</p>
+            <div style="margin-top:.5rem"><span class="badge">Available</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:1rem" id="testimonials">
+        <h2 class="section">Customer Reuters</h2>
+        <div class="card">
+          <blockquote style="margin:0">"they extracnanary — Great stay and friendly staff!"</blockquote>
+          <p class="muted" style="margin-top:.5rem">— Local visitor</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+        <div>
+          <strong>Kingsukh Guest House</strong><div class="muted">Water Tank, Manu Barham West Bengal — 722156</div>
+        </div>
+        <div class="muted">© <span id="year"></span> All rights reserved</div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Message sent</div>
+
+  <script>
+    // small utility interactions
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function showToast(msg){
+      const t = document.getElementById('toast'); t.textContent = msg; t.style.display='block';
+      setTimeout(()=>t.style.display='none',2500);
+    }
+
+    // booking flow (demo only — no backend)
+    document.getElementById('bookSubmit').addEventListener('click', ()=>{
+      const r = document.getElementById('roomType').value;
+      const d = document.getElementById('checkin').value;
+      const p = document.getElementById('phone').value;
+      if(!d || !p){ showToast('Please enter date & phone'); return }
+      // pretend to send
+      console.log('booking', {room:r,date:d,phone:p});
+      showToast('Thanks! We will contact you soon.');
+    });
+
+    document.getElementById('openBook').addEventListener('click', ()=>{
+      document.getElementById('checkin').focus();
+      window.scrollTo({top:0,behavior:'smooth'});
+      showToast('Open booking panel — fill details');
+    });
+
+    function copyInfo(){
+      const text = Kingsukh Guest House\nPhone: 90057000100\nEmail: ghosh0000@gmalizom\nAddress: Hacie orahes Water Tank, Manpur Samant, West Bengol 72358;
+      navigator.clipboard?.writeText(text).then(()=>showToast('Contact copied'))
+      .catch(()=>showToast('Copy failed — manual copy'));
+    }
+
+    // small example: highlight words from user's text (showcase)
+    (function highlightUserWords(){
+      const words = ['চাপাবেয়া','ঢাক','Kashtagora','anduy','سية الدينية'];
+      // append to testimonials if present
+      const container = document.querySelector('#testimonials .card');
+      if(!container) return;
+      const p = document.createElement('p'); p.className='muted'; p.style.marginTop='.5rem';
+      p.textContent = 'User tags: ' + words.join(' • ');
+      container.appendChild(p);
+    })();
+  </script>
+</body>
+</html>

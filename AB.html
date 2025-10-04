@@ -1,0 +1,447 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>King Sukh Guest House</title>
+  <style>
+    /* ===== Reset & base ===== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,Arial,Helvetica,sans-serif;color:#222;line-height:1.6;background:#f7f7f8}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{width:92%;max-width:1200px;margin:0 auto;padding:0 12px}
+
+    /* ===== Header / Nav ===== */
+    header{position:sticky;top:0;background:linear-gradient(90deg,#004d40,#00695c);color:#fff;z-index:1200;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{font-weight:800;font-size:1.25rem;letter-spacing:0.2px}
+    nav ul{list-style:none;display:flex;gap:14px;align-items:center}
+    nav a{color:#fff;padding:8px 10px;border-radius:6px;font-weight:600}
+    nav a:hover{background:rgba(255,255,255,0.08)}
+
+    /* Mobile nav simple hint */
+    @media (max-width:880px){
+      nav ul{display:none}
+    }
+
+    /* ===== Hero (homepage template) ===== */
+    .hero{position:relative;height:82vh;min-height:480px;background:url('https://source.unsplash.com/1600x900/?hotel,resort,guesthouse') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.55))}
+    .hero-content{position:relative;z-index:2;max-width:980px;padding:20px}
+    .hero h1{font-size:2.6rem;margin-bottom:12px;line-height:1.05}
+    .hero p{font-size:1.1rem;margin-bottom:18px;opacity:0.95}
+    .hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{padding:12px 24px;border-radius:8px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:#ff6f00;color:#fff;box-shadow:0 6px 18px rgba(255,111,0,0.18)}
+    .btn-primary:hover{background:#e65c00}
+    .btn-secondary{background:#0b6b55;color:#fff}
+    .btn-secondary:hover{background:#07553f}
+
+    /* ===== Sections general ===== */
+    section{padding:56px 0}
+    h2{margin-bottom:18px;text-align:center;color:#00332e}
+    p.lead{max-width:900px;margin:12px auto;color:#444;text-align:center}
+
+    /* ===== About ===== */
+    .about{background:#fcfcfd}
+
+    /* ===== Services ===== */
+    .services{background:#f0f8ff}
+    .service-cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:20px}
+    .service-card{width:260px;background:#fff;border-radius:12px;padding:18px;text-align:center;box-shadow:0 8px 20px rgba(5,10,15,0.06);transition:transform .25s}
+    .service-card:hover{transform:translateY(-6px)}
+    .service-card img{width:64px;height:64px;margin-bottom:12px}
+    .service-card h3{color:#ff6f00;margin-bottom:8px}
+
+    /* ===== Rooms & Calendar ===== */
+    .rooms{background:#fff9f0}
+    .room-types{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:18px}
+    .room-card{background:#fff;padding:18px;border-radius:12px;width:320px;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+    .room-card h3{margin-bottom:6px;color:#004d40}
+    .room-meta{font-size:0.95rem;color:#444;margin-bottom:10px}
+    .calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+    .day-card{background:#fff;border-radius:10px;padding:10px;box-shadow:0 6px 18px rgba(8,12,20,0.04);display:flex;flex-direction:column;gap:8px}
+    .date-title{text-align:center;font-weight:700;font-size:0.92rem}
+    .status{padding:6px;border-radius:8px;text-align:center;font-weight:700}
+    .available{background:#dcedc8;color:#2e7d32}
+    .unavailable{background:#ffebee;color:#c62828}
+    .price{font-size:0.86rem;text-align:center;color:#333}
+    .pick-row{display:flex;gap:8px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+    .pick-btn{padding:8px 10px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .pick-available{background:#2e7d32;color:#fff}
+    .pick-unavailable{background:#c62828;color:#fff}
+
+    /* ===== Booking form ===== */
+    .booking{background:#fff3e0}
+    .form-card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.06);max-width:680px;margin:0 auto}
+    .form-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .form-row input,.form-row select,textarea{flex:1;padding:10px;border-radius:8px;border:1px solid #d3d3d3;font-size:1rem}
+    textarea{min-height:110px;resize:vertical}
+    .submit-btn{background:#004d40;color:#fff;padding:12px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .submit-btn:hover{background:#00695c}
+
+    /* ===== Testimonials ===== */
+    .testimonials{background:#f9fbff}
+    .reviews{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+    .review-card{width:320px;background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,0.04);font-style:italic;color:#444}
+
+    /* ===== Offers ===== */
+    .offers{background:#e0f7fa;text-align:center;padding-bottom:32px}
+    .offer-badge{display:inline-block;background:#00796b;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;margin-top:8px}
+
+    /* ===== Gallery ===== */
+    .gallery{background:#fff;padding-bottom:30px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+
+    /* ===== FAQ Accordion ===== */
+    .faq{background:#f1f8e9}
+    .faq-item{max-width:900px;margin:12px auto;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .faq-item button{width:100%;text-align:left;padding:14px;background:#004d40;color:#fff;border:0;font-weight:700;cursor:pointer;font-size:1rem}
+    .faq-item .answer{display:none;padding:14px;background:#fff;color:#333;border-top:1px solid #eee}
+
+    /* ===== Newsletter ===== */
+    .newsletter{background:#fff8e1;text-align:center;padding-bottom:32px}
+    .newsletter input{padding:10px;border-radius:8px;border:1px solid #ccc;width:260px}
+    .newsletter button{padding:10px 14px;border-radius:8px;border:0;background:#ff6f00;color:#fff;margin-left:8px;cursor:pointer}
+
+    /* ===== Contact ===== */
+    .contact{background:#e8f5e9}
+    .contact-info{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:18px}
+    .contact-box{background:#fff;padding:14px;border-radius:10px;min-width:220px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .map-wrap{max-width:900px;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,0.07)}
+    .map-wrap iframe{width:100%;height:380px;border:0;display:block}
+
+    /* ===== Social icons ===== */
+    .socials{text-align:center;margin-top:14px}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#fff;margin:6px;color:#333;border:1px solid #eee}
+
+    /* ===== Footer ===== */
+    footer{background:#0b2b24;color:#fff;padding:26px 0;text-align:center;margin-top:28px}
+    #toTop{position:fixed;right:18px;bottom:18px;background:#ff6f00;color:#fff;border:0;padding:12px 14px;border-radius:50%;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.12);display:none}
+
+    /* small screens tweaks */
+    @media (max-width:720px){
+      .hero h1{font-size:1.8rem}
+      .calendar{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+      .service-card{width:200px}
+      .room-card{width:100%}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">King Sukh Guest House</div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#booking">Booking</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Home -->
+  <section id="home" class="hero" aria-label="Homepage hero">
+    <div class="hero-content container">
+      <h1>Welcome to King Sukh Guest House</h1>
+      <p>Comfort • Convenience • Care — your home away from home.</p>
+      <div class="btns">
+        <button class="btn btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'})">View Rooms</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2>About King Sukh</h2>
+      <p class="lead">We provide warm hospitality, clean comfortable rooms, and thoughtful services — everything you need for a memorable stay whether you're here for business or pleasure.</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2>Our Services</h2>
+      <p class="lead">Designed to make your stay effortless and enjoyable.</p>
+      <div class="service-cards">
+        <div class="service-card" aria-hidden="false">
+          <img src="https://cdn-icons-png.flaticon.com/512/3003/3003983.png" alt="Housekeeping">
+          <h3>Housekeeping</h3>
+          <p>Daily cleaning, fresh towels and linen for your convenience.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/483/483947.png" alt="WiFi">
+          <h3>Free WiFi</h3>
+          <p>High-speed internet in rooms and public areas — stay connected.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/1534/1534956.png" alt="Room Service">
+          <h3>Room Service</h3>
+          <p>Order meals and snacks to your room anytime.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/61/61112.png" alt="Parking">
+          <h3>Free Parking</h3>
+          <p>Secure parking space available for guests.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/3722/3722785.png" alt="Games">
+          <h3>Play Games</h3>
+          <p>Indoor board games and outdoor activities to keep you entertained.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms & 30-day Calendar -->
+  <section id="rooms" class="rooms" aria-label="Rooms and availability">
+    <div class="container">
+      <h2>Rooms & Availability (Next 30 Days)</h2>
+      <p class="lead">Click an available room button on a date to auto-fill the booking form.</p>
+
+      <div class="room-types" aria-hidden="false">
+        <div class="room-card">
+          <h3>Normal Room</h3>
+          <div class="room-meta">₹1,500 / night • 1-2 guests • Basic amenities</div>
+          <p style="font-size:0.92rem;color:#444">Comfortable and affordable — perfect for short stays.</p>
+        </div>
+
+        <div class="room-card">
+          <h3>Luxury Room</h3>
+          <div class="room-meta">₹3,000 / night • 2-4 guests • Premium amenities</div>
+          <p style="font-size:0.92rem;color:#444">Spacious rooms with upgraded features for a premium stay.</p>
+        </div>
+      </div>
+
+      <!-- Calendar grid -->
+      <div id="calendar" class="calendar" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="booking" class="booking" aria-label="Booking form">
+    <div class="container">
+      <h2>Book Your Stay</h2>
+      <div class="form-card">
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="form-row">
+            <input id="b_name" type="text" placeholder="Full name" required>
+            <input id="b_email" type="email" placeholder="Email address" required>
+          </div>
+
+          <div class="form-row">
+            <input id="b_checkin" type="date" required>
+            <input id="b_checkout" type="date" required>
+          </div>
+
+          <div class="form-row">
+            <select id="b_room" required>
+              <option value="Normal">Normal Room - ₹1500/night</option>
+              <option value="Luxury">Luxury Room - ₹3000/night</option>
+            </select>
+            <input id="b_guests" type="number" min="1" value="1" required>
+          </div>
+
+          <div class="form-row">
+            <textarea id="b_notes" placeholder="Any special requests (optional)"></textarea>
+          </div>
+
+          <div style="text-align:center">
+            <button type="submit" class="submit-btn">Confirm Booking</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials" aria-label="Guest reviews">
+    <div class="container">
+      <h2>Guest Reviews</h2>
+      <div class="reviews">
+        <div class="review-card">“Fantastic stay — clean rooms and friendly staff. Highly recommended!” — Priya S.</div>
+        <div class="review-card">“Great value for money. Helpful hosts and good location.” — Raj K.</div>
+        <div class="review-card">“Loved the games area for kids. Will revisit.” — Anjali M.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offers -->
+  <section id="offers" class="offers" aria-label="Special offers">
+    <div class="container">
+      <h2>Special Offers</h2>
+      <p class="lead">Limited-time offers for our valued guests.</p>
+      <p><span class="offer-badge">Stay 2 nights, get 1 free</span></p>
+      <p style="margin-top:10px">Corporate discount: 15% off on weekday stays.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="gallery" aria-label="Gallery">
+    <div class="container">
+      <h2>Gallery</h2>
+      <div class="gallery-grid">
+        <img src="https://source.unsplash.com/600x450/?hotel-room" alt="Room image">
+        <img src="https://source.unsplash.com/600x450/?hotel-lobby" alt="Lobby">
+        <img src="https://source.unsplash.com/600x450/?breakfast" alt="Breakfast">
+        <img src="https://source.unsplash.com/600x450/?garden" alt="Garden">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section id="faq" class="faq" aria-label="Frequently asked questions">
+    <div class="container">
+      <h2>FAQ</h2>
+
+      <div class="faq-item">
+        <button onclick="toggleFAQ(this)">What time is check-in and check-out?</button>
+        <div class="answer"><p>Check-in is at 12:00 PM and check-out is at 11:00 AM. Early check-in / late check-out can be requested subject to availability.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button onclick="toggleFAQ(this)">Do you provide airport transfer?</button>
+        <div class="answer"><p>Yes, airport transfers can be arranged at an additional cost. Please contact us in advance.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button onclick="toggleFAQ(this)">Is breakfast included?</button>
+        <div class="answer"><p>Complimentary breakfast is included for some offers; otherwise it can be added to your booking.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter" aria-label="Newsletter signup">
+    <div class="container">
+      <h2>Subscribe for Offers</h2>
+      <p class="lead">Get exclusive discounts and updates — delivered to your inbox.</p>
+      <div style="text-align:center;margin-top:12px">
+        <input id="news_email" type="email" placeholder="Enter your email">
+        <button onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact" aria-label="Contact us">
+    <div class="container">
+      <h2>Contact & Location</h2>
+      <div class="contact-info">
+        <div class="contact-box">
+          <h3>📍 Address</h3>
+          <p>123 Main Street, Raichur, Karnataka, India</p>
+        </div>
+        <div class="contact-box">
+          <h3>📞 Phone</h3>
+          <p>+91 98765 43210</p>
+        </div>
+        <div class="contact-box">
+          <h3>✉ Email</h3>
+          <p>info@kingsukhguesthouse.com</p>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <!-- Responsive Google Maps embed -->
+        <iframe title="King Sukh Guest House location"
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14669.093689668364!2d86.85979!3d23.586332!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x5177c1b90d60e807!2s5871101700881520647!5e0!3m2!1sen!2sin!4v1695632400000"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="socials">
+        <a href="https://www.facebook.com/kingsukhguesthouse" target="_blank" rel="noopener">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" width="18"> Facebook
+        </a>
+        <a href="https://www.instagram.com/kingsukhguesthouse" target="_blank" rel="noopener">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" width="18"> Instagram
+        </a>
+        <a href="https://twitter.com/kingsukhguesthouse" target="_blank" rel="noopener">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter%2C_Inc..svg" alt="Twitter" width="18"> Twitter
+        </a>
+        <a href="https://www.youtube.com/@kingsukhguesthouse" target="_blank" rel="noopener">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube" width="18"> YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Message Form (separate) -->
+  <section id="message" style="padding:48px 0 80px;background:#fff">
+    <div class="container">
+      <h2>Send a Message</h2>
+      <div class="form-card" style="max-width:760px;margin:12px auto">
+        <form id="messageForm" onsubmit="submitMessage(event)">
+          <div class="form-row">
+            <input id="m_first" type="text" placeholder="First name" required>
+            <input id="m_last" type="text" placeholder="Last name" required>
+          </div>
+          <div class="form-row">
+            <input id="m_email" type="email" placeholder="Email" required>
+          </div>
+          <div class="form-row">
+            <textarea id="m_msg" placeholder="Your message" required></textarea>
+          </div>
+          <div style="text-align:center">
+            <button type="submit" class="submit-btn">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2025 King Sukh Guest House. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="toTop" title="Back to top" aria-label="Back to top" onclick="scrollToTop()">↑</button>
+
+  <script>
+    /* ===== Calendar availability (30 days) =====
+       Simulated availability stored in availabilities map:
+       availabilities[isoDate] = { Normal: bool, Luxury: bool }
+    */
+    const availabilities = {};
+    // seeded PRNG so pattern is stable per page load day
+    function seededRandom(seed){
+      let t = seed % 2147483647;
+      if (t <= 0) t += 2147483646;
+      return function(){
+        t = t * 16807 % 2147483647;
+        return (t - 1) / 2147483646;
+      };
+    }
+    const rand = seededRandom(Math.floor(Date.now() / (1000*60*60*24)));
+
+    function generateCalendar(){
+      const calendar = document.getElementById('calendar');
+      calendar.innerHTML = '';
+      const today = new Date();
+      for (let i=0;i<30;i++){
+        const d = new Date(today);
+        d.setDa

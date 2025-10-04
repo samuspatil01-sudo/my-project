@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kingsukh Guest House</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #f9f9f9;
+      color: #333;
+    }
+    nav {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    nav ul li {
+      cursor: pointer;
+      padding: 8px;
+    }
+    nav ul li:hover {
+      background: #34495e;
+      border-radius: 4px;
+    }
+    nav .book-btn {
+      background: #e67e22;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    section {
+      padding: 100px 20px 60px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    #home {
+      background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    #gallery .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    #gallery img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .room-type {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 24px;
+    }
+    input[type="date"] {
+      padding: 6px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .btn {
+      background: #28a745;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 5px;
+      margin-top: 10px;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .contact {
+      background: #f5f5f5;
+    }
+    .contact form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .social-icons img {
+      width: 30px;
+      margin: 0 10px;
+    }
+    .map iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 8px;
+    }
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1001;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+    .modal-content img {
+      margin-top: 20px;
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Kingsukh Guest House</div>
+  <ul>
+    <li onclick="scrollToSection('home')">Home</li>
+    <li onclick="scrollToSection('gallery')">Gallery</li>
+    <li onclick="scrollToSection('rooms')">Rooms</li>
+    <li onclick="scrollToSection('contact')">Contact</li>
+    <li><button class="book-btn" onclick="openModal()">Book Now</button></li>
+  </ul>
+</nav>
+
+<!-- Home -->
+<section id="home">
+  <h1>Welcome to Kingsukh Guest House</h1>
+  <p>Your peaceful and comfortable stay awaits</p>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="grid">
+    <img src="https://source.unsplash.com/300x200/?hotel,room" alt="">
+    <img src="https://source.unsplash.com/301x200/?hotel,lobby" alt="">
+    <img src="https://source.unsplash.com/302x200/?hotel,balcony" alt="">
+    <img src="https://source.unsplash.com/303x200/?hotel,bedroom" alt="">
+  </div>
+</section>
+
+<!-- Rooms -->
+<section id="rooms">
+  <h2>Check Room Availability</h2>
+  <div class="room-type">
+    <h3>Deluxe Room</h3>
+    <label>Choose Date:</label>
+    <input type="date" id="room-date" />
+    <div id="availability"></div>
+  </div>
+</section>
+
+<!-- Booking Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">×</span>
+    <h2>Register to Book</h2>
+    <p>Scan the QR code below to register:</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://kingsukhguesthouse.com/register&size=150x150" alt="QR Code">
+    <button class="btn" onclick="showThankYou()">I Registered</button>
+  </div>
+</div>
+
+<!-- Thank You Modal -->
+<div class="modal" id="thankYouModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeThankYou()">×</span>
+    <h2>Thank You!</h2>
+    <p>Your registration has been received. We look forward to hosting you!</p>
+  </div>
+</div>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <form onsubmit="event.preventDefault(); alert('Message Sent Successfully!');">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" rows="5" required></textarea>
+    <button class="btn" type="submit">Send Message</button>
+  </form>
+
+  <!-- Social Media -->
+  <div class="social-icons">
+    <a href="https://facebook.com/kingsukhguesthouse" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+    </a>
+    <a href="https://instagram.com/kingsukhguesthouse" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram">
+    </a>
+    <a href="https://youtube.com/@kingsukhguesthouse" target="_
