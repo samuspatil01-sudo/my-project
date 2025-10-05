@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+
+  <!-- 🟦 Link CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Hello, World!</h1>
+  <button id="btn">Click Me</button>
+
+  <!-- 🟨 Link JavaScript file -->
+  <script src="script.js"></script>
+
+  <title>Kingsukh Guest House</title>
+
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Kingsukh Guest House</div>
+    <div class="menu-toggle">&#9776;</div>
+    <ul>
+      <li data-scroll="home">Home</li>
+      <li data-scroll="gallery">Gallery</li>
+      <li data-scroll="services">Services</li>
+      <li data-scroll="rooms">Rooms</li>
+      <li data-scroll="About-Us">About-Us</li>
+      <li data-scroll="contact">Contact</li>
+      <li data-scroll="testimonials">Reviews</li>
+      <li data-scroll="offers">offers</li>
+      <li><button class="book-btn" id="openBooking">Book Now</button></li>
+    </ul>
+  </nav>
+
+  <!-- Home -->
+  <section id="home">
+    <h1>Welcome to Kingsukh Guest House</h1>
+    <p>Your comfortable and peaceful stay away from home.</p>
+  </section>
+  <!-- Home -->
+   <button id="darkModeBtn">🌙</button>
+   <label>Click the button to toggle dark mode and see the icon change.that below book now-btn </label>
+
+   
+
+
+   <!-- ABOUT US -->
+  <section id="About-Us" class="About-Us-section">
+    <div class="container">
+      <h2>About Us</h2>
+      <p class="tagline">The Best Holidays Start Here!</p>
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            Embark on a tranquil journey at our <strong>Kingsukh Guest House</strong>, enveloped by the scenic allure of Biharinath Hill, Baranti Hill, Susunia Hill, Joychandi Hill, Garhpanchkot, Baranti Dam, Maithon Dam, and the captivating Panchat Dam. 
+          </p>
+          <p>
+            Explore the hidden gems of Purulia, creating memories that linger long after your stay.
+          </p>
+          <div class="contact">
+            <p><strong>Address:</strong> Beside Barshal Water Tank,Manpur,Barhanti,West Bengal 723156</p>
+            <p><strong>Contact:</strong> +91 9007062180</p>
+          </div>
+        </div>
+        <div class="about-image">
+          <img src="kingsukh.jpg" alt="Kingsukh Guest House">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2>Gallery</h2>
+     <div class="grid">
+      <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=400&q=80" alt="Gallery Image 2" />
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80" alt="Gallery Image 3" />
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=80" alt="Gallery Image 4" />
+      <img src="dinner.jpg" alt="dinner 5" />
+      <img src="img0.jfif"  alt="img 6"/>
+      <img src="imgs1.jpg"  alt="img 7"/>
+      <img src="image1.jpg"  alt="img 8"/>
+       <img src="image2.jpg" alt="img 9"/>
+      </div>
+    </section>
+    
+      <!--service-->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="service-list">
+      <div class="service"><h3>Free Wi-Fi</h3><p>Stay connected with complimentary high-speed internet.</p></div>
+      <div class="service"><h3>24/7 Room Service</h3><p>Enjoy meals anytime you want.</p></div>
+      <div class="service"><h3>Clean and Comfortable Rooms</h3><p>Well-maintained rooms for a cozy stay.</p></div>
+      <div class="service"><h3>Tour Assistance</h3><p>We help you explore local attractions.</p></div>
+    </div>
+  </section>
+
+   <!-- Offers -->
+  <div id="offers">🔥 Special Offer: Get 20% Off on Deluxe Rooms this weekend only!</div>
+
+
+
+  <!-- Rooms -->
+  <section id="rooms">
+    <h2>Rooms</h2>
+    <div class="room-list">
+      <div class="room">
+        <img src="deluxe room.jfif" alt="Deluxe room"/>
+        <div class="room-info"><h4>Deluxe Room</h4><p>Spacious room with king-size bed.</p></div>
+      </div>
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=400&q=80" alt="Standard Room" />
+        <div class="room-info"><h4>Standard Room</h4><p>Comfortable and affordable.</p></div>
+      </div>
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Suite" />
+        <div class="room-info"><h4>Suite</h4><p>Luxury suite with elegant decor.</p></div>
+      </div>
+      <div class="room">
+        <h5>Normal Room</h5>
+        <img src="rooms2.jfif" alt="Normal room"/>
+      </div>
+      <div class="room">
+        <h5>Luxury Room</h5>
+        <img src="images.jfif" alt="luxury room"/>
+      </div>
+    </div>
+  </section>
+  <section class="room-section">
+    <h2> Rooms</h2>
+    <label for="date">Select Date: </label>
+    <input type="date" id="date" />
+
+    <div class="rooms">
+      <div class="room-card" data-room="normal">
+        <h3>Normal Room</h3>
+          <h3>Normal Room</h3>
+        <p class="status">Select a date to check availability</p>
+        <div class="calendar"></div>
+      </div>
+      <div class="room-card" data-room="deluxe">
+        <h3>Deluxe Room</h3>
+        <p class="status">Select a date to check availability</p>
+        <div class="calendar"></div>
+      </div>
+      <div class="room-card" data-room="luxury">
+        <h3>Luxury Room</h3>
+        <p class="status">Select a date to check availability</p>
+        <div class="calendar"></div>
+      </div>
+    </div>
+    </section>
+  <!--room availlability-->
+  <section class="room-section">
+    <h2>Our Rooms</h2>
+
+    <div class="rooms">
+      <!-- Normal Room -->
+      <div class="room-card">
+        <img src="normalroom.jpg" alt="Normal Room">
+        <h3>Normal Room</h3>
+        <p>Price: ₹2000</p>
+      </div>
+
+      <!-- Luxury Room -->
+      <div class="room-card">
+        <img src="luxuryroom.jpg" alt="Luxury Room">
+        <h3>Luxury Room</h3>
+        <p>Price: ₹4000</p>
+        </div>
+
+      <!-- Deluxe Room -->
+      <div class="room-card">
+        <img src="deluxeroom.jpg" alt="Deluxe Room">
+        <h3>Deluxe Room</h3>
+        <p>Price: ₹6000</p>
+      </div>
+    </div>
+  </section>
+  <!-- Special Offers -->
+  <section id="offers" class="offers" aria-label="Special offers">
+    <div class="container">
+      <h2>Special Offers</h2>
+      <p class="lead">Limited-time offers for our valued guests.</p>
+      <p><span class="offer-badge">Stay 2 nights, get 1 free</span></p>
+      <p style="margin-top:10px">Corporate discount: 15% off on weekday stays.</p>
+    </div>
+  </section>
+  <!-- Newsletter -->
+  <section class="newsletter" aria-label="Newsletter signup">
+    <div class="container">
+      <h2>Subscribe for Offers</h2>
+      <p class="lead">Get exclusive discounts and updates — delivered to your inbox.</p>
+      <div style="text-align:center;margin-top:12px">
+        <input id="news_email" type="email" placeholder="Enter your email">
+        <button onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Booking Modal -->
+
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeBooking">&times;</span>
+      <h2>Book Your Stay</h2>
+      <form id="bookingForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required />
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required />
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required />
+        <label for="roomType">Room Type</label>
+        <select id="roomType" required>
+          <option value="">Select a room type</option>
+          <option>Deluxe Room</option>
+          <option>Standard Room</option>
+          <option>Suite</option>
+          <option>normal room</option>
+          <option>luxary room</option>
+        </select>
+        <label for="checkin">Check-in Date</label>
+        <input type="date" id="checkin" required />
+        <label for="checkout">Check-out Date</label>
+        <input type="date" id="checkout" required />
+        <button type="submit">Submit Booking</button>
+      </form>
+    </div>
+  </div>
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you!</p>
+    <form id="contactForm">
+      <label>Name</label>
+      <input type="text" required>
+      <label>Email</label>
+      <input type="email" required>
+      <label>Message</label>
+      <textarea rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!--contact-info-->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <div class="contact-info">
+        <div class="contact-box">
+          <h3>Address</h3>
+          <p>Beside Barsal Water Tank,Manpur,Barhanti,West Bengal 723156,<br>barhanti,west bengal</p>
+        </div>
+        <div class="contact-box">
+          <h3>Phone</h3>
+          <p>+91 9007062180</p>
+        </div>
+        <div class="contact-box">
+          <h3>Email</h3>
+          <p>info@kingsukhguesthouse.com</p>
+        </div>
+</div>
+    </div>
+  </section>
+<h1>thanks you showMessage</h1>
+  <input id="firstName" placeholder="First name">
+<input id="lastName" placeholder="Last name">
+<button onclick="showMessage()">Submit</button>
+
+
+  <!--Map Section-->
+  <section id="map-section">
+  <h1>My Location</h1>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14669.093689668364!2d86.85979!3d23.586332!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x5177c1b90d60e807!2s5871101700881520647!5e0!3m2!1sen!2sin!4v1695632400000https://maps.app.goo.gl/5xVzPvhnJpto55rj8beside Barshal Water Tank, Manpur, Barhanti, West Bengal 723156, India"
+      width="1200"
+      height="400"
+      style="border:0;"
+      allowfullscreen=""
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    </section>
+
+     <!-- Testimonials -->
+  <section id="testimonials" class="testimonials" aria-label="Guest reviews">
+    <div class="container">
+      <h2>Guest Reviews</h2>
+      <div class="reviews">
+        <div class="review-card">“Fantastic stay — clean rooms and friendly staff. Highly recommended!” — Priya S.</div>
+        <div class="review-card">“Great value for money. Helpful hosts and good location.” — Raj K.</div>
+        <div class="review-card">“Loved the games area for kids. Will revisit.” — Anjali M.</div>
+      </div>
+    </div>
+  </section>
+
+<!-- Social Media -->
+  <h2>Follow Us</h2>
+  <div class="social-icons">
+    <a href="https://www.facebook.com/kingsukhguesthouse" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"> Facebook
+    </a>
+    <a href="https://www.instagram.com/kingsukhguesthouse" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"> Instagram
+    </a>
+    <a href="https://www.youtube.com/@kingsukhguesthouse" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg"> YouTube
+    </a>
+  </div>
+  
+
+
+  
+<!-- Footer -->
+  <footer>
+    &copy; 2025 Kingsukh Guest House. All rights reserved.
+  </footer>
+   <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
+<!-- ✅ JavaScript -->
+<script>
+  // Navbar scroll smooth
+  const menuItems = document.querySelectorAll('nav ul li[data-scroll]');
+  if (menuItems.length > 0) {
+    menuItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const sectionId = item.getAttribute('data-scroll');
+        const section = document.getElementById(sectionId);
+        if (section) {
+          window.scrollTo({
+            top: section.offsetTop - 60, // offset for fixed nav
+            behavior: 'smooth'
+          });
+
+          // Close menu on mobile after click
+          if (window.innerWidth <= 768) {
+            const navList = document.querySelector('nav ul');
+            if (navList) navList.classList.remove('show');
+          }
+        }
+      });
+    });
+  }
+
+  // Responsive Navbar Toggle
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navUl = document.querySelector('nav ul');
+  if (menuToggle && navUl) {
+    menuToggle.addEventListener('click', () => {
+      navUl.classList.toggle('show');
+    });
+  }
+
+  // Dark mode toggle
+  const darkBtn = document.getElementById('darkModeBtn');
+  if (darkBtn) {
+    darkBtn.onclick = () => {
+      document.body.classList.toggle('dark');
+      if (document.body.classList.contains('dark')) {
+        darkBtn.textContent = '☀';
+      } else {
+        darkBtn.textContent = '🌙';
+      }
+    };
+  }
+
+  // Booking Modal open/close
+  const openBookingBtn = document.getElementById('openBooking');
+  const bookingModal = document.getElementById('bookingModal');
+  const closeBookingBtn = document.getElementById('closeBooking');
+
+  if (openBookingBtn && bookingModal && closeBookingBtn) {
+    openBookingBtn.addEventListener('click', () => {
+      bookingModal.style.display = 'block';
+    });
+
+    closeBookingBtn.addEventListener('click', () => {
+      bookingModal.style.display = 'none';
+    });
+
+    // Close modal on outside click
+    window.addEventListener('click', (e) => {
+      if (e.target === bookingModal) {
+        bookingModal.style.display = 'none';
+      }
+    });
+  }
+
+  // Booking form submission
+  const bookingForm = document.getElementById('bookingForm');
+  if (bookingForm && bookingModal) {
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = bookingForm.name?.value || 'Guest';
+      alert('Thank you for your booking request, ' + name + '! We will contact you soon.');
+      bookingForm.reset();
+      bookingModal.style.display = 'none';
+    });
+  }
+
+  // Example room availability
+  const availability = {
+    normal: ["2025-09-30", "2025-10-01", "2025-10-05"],
+    deluxe: ["2025-09-29", "2025-10-03", "2025-10-07"],
+    luxury: ["2025-09-30", "2025-10-02", "2025-10-06"]
+  };
+
+  const dateInput = document.getElementById("date");
+  const roomCards = document.querySelectorAll(".room-card");
+
+  if (dateInput && roomCards.length > 0) {
+    dateInput.addEventListener("change", () => {
+      const selectedDate = dateInput.value;
+
+      roomCards.forEach(card => {
+        const roomType = card.getAttribute("data-room");
+        const statusEl = card.querySelector(".status");
+
+        if (statusEl) {
+          if (availability[roomType]?.includes(selectedDate)) {
+            statusEl.textContent = "Available";
+            statusEl.className = "status available";
+          } else {
+            statusEl.textContent = "Unavailable";
+            statusEl.className = "status unavailable";
+          }
+        }
+      });
+    });
+
+    // Generate 30-day calendar preview
+    function generateCalendar() {
+      const today = new Date();
+      roomCards.forEach(card => {
+        const roomType = card.getAttribute("data-room");
+        const calendarEl = card.querySelector(".calendar");
+        if (!calendarEl) return;
+
+        calendarEl.innerHTML = "";
+
+        for (let i = 0; i < 30; i++) {
+          const date = new Date(today);
+          date.setDate(today.getDate() + i);
+
+          const formattedDate = date.toISOString().split("T")[0];
+          const day = date.getDate();
+
+          const dayEl = document.createElement("div");
+          dayEl.textContent = day;
+
+          if (availability[roomType]?.includes(formattedDate)) {
+            dayEl.classList.add("free");
+          } else {
+            dayEl.classList.add("booked");
+          }
+
+          calendarEl.appendChild(dayEl);
+        }
+      });
+    }
+
+    generateCalendar();
+  }
+
+  // Booking button
+  const bookBtn = document.querySelector(".book-btn");
+  if (bookBtn) {
+    bookBtn.addEventListener("click", function () {
+      if (!this.disabled) {
+        alert("Booking confirmed!");
+      }
+    });
+  }
+
+  // Contact Form Submission
+  function submitMessage(event) {
+    event.preventDefault();
+
+    const firstName = document.getElementById('firstname')?.value || '';
+    const lastName = document.getElementById('lastname')?.value || '';
+    const email = document.getElementById('email')?.value || '';
+    const message = document.getElementById('message')?.value || '';
+
+    alert(`Thank you, ${firstName} ${lastName}! Your message has been received.`);
+    document.getElementById('messageForm')?.reset();
+  }
+
+  const messageForm = document.getElementById('messageForm');
+  if (messageForm) {
+    messageForm.addEventListener('submit', submitMessage);
+  }
+</script>
+
+
+
+
+
+
+  
+
+
+
+
+
+
